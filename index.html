@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青白江掺混站 · 三维模型与墙面设计 | 方案汇报</title>
+<meta name="description" content="青白江掺混站三维模型与墙面设计汇报长页：三维模型展示、3号墙设计长卷、控制室两面立面设计，无需登录，打开即看。">
+<meta property="og:title" content="青白江掺混站 · 三维模型与墙面设计">
+<meta property="og:description" content="先看3D场站，再看3号墙设计长卷与控制室立面设计。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/model_overview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a4d8f'/%3E%3Cpath d='M14 22h36M14 32h24M14 42h36' stroke='%238fd6ff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --navy:#16365E; --navy2:#0E2747; --navy3:#081C35; --blue:#2D6CB5; --blue2:#3C8FE0;
+  --sky:#51B8F0; --cyan:#18B8C9; --green:#18A77A; --teal:#0F8E8A; --indigo:#405FB0;
+  --lblue:#DCEAF7; --pale:#EEF5FB; --ink:#152D47; --mut:#5A7188; --line:#D5E2EF;
+  --bg:#F4F7FB; --white:#fff; --gold:#D79628; --red:#E14B3A;
+  --shadow:0 4px 20px rgba(18,50,86,.07); --shadow2:0 18px 46px rgba(11,37,72,.16);
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.78;font-size:15px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font-family:inherit}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+
+/* ---------- 顶部进度条与导航 ---------- */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#2D8CE0,#60D7FC 55%,#44E1CE);z-index:200;transition:width .08s linear}
+.topnav{position:fixed;top:0;left:0;right:0;z-index:150;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(202,220,236,.85);transition:box-shadow .25s,background .25s}
+.topnav.scrolled{box-shadow:0 4px 20px rgba(20,52,88,.09);background:rgba(255,255,255,.96)}
+.topnav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--navy);font-size:16px;letter-spacing:.2px;white-space:nowrap}
+.brand .mark{width:29px;height:29px;border-radius:8px;background:linear-gradient(140deg,var(--navy),#2D8DE0);position:relative;flex-shrink:0;box-shadow:0 4px 10px rgba(25,82,153,.3)}
+.brand .mark:before{content:"";position:absolute;left:7px;top:8px;width:15px;height:3px;border-radius:2px;background:#fff;box-shadow:0 5px 0 #9CDDFF,0 10px 0 #fff}
+.brand small{font-weight:400;color:var(--mut);font-size:12.5px;margin-left:1px}
+.links{display:flex;gap:3px;margin-left:auto;flex-wrap:nowrap;overflow:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{font-size:13.5px;color:var(--mut);padding:8px 15px;border-radius:10px;white-space:nowrap;transition:.18s;display:flex;align-items:center;gap:6px}
+.links a b{font-weight:700;font-size:12px;color:#9DB4CE;font-family:Consolas,monospace}
+.links a:hover{background:#EEF5FB;color:var(--navy)}
+.links a.on{background:linear-gradient(135deg,var(--navy),#2C66A9);color:#fff;box-shadow:0 4px 12px rgba(24,78,142,.3)}
+.links a.on b{color:#90DAFF}
+.ver{font:600 12px Consolas,monospace;color:var(--blue);border:1px solid var(--line);border-radius:999px;padding:5px 13px;white-space:nowrap;background:#fff}
+
+/* ---------- 首屏 ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 900px 650px at 82% 18%,rgba(43,132,234,.46),transparent 66%),radial-gradient(ellipse 650px 450px at 68% 98%,rgba(23,180,196,.17),transparent 70%),linear-gradient(135deg,#091C36 0%,#0F2C50 48%,#123B6B 100%);color:#EAF3FF;padding:142px 0 74px}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(150,205,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(150,205,255,.055) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.4) 70%,transparent);mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.4) 70%,transparent);pointer-events:none}
+.hero .halo{position:absolute;right:-170px;top:-120px;width:720px;height:720px;border-radius:50%;border:1px solid rgba(134,205,255,.15);box-shadow:0 0 0 70px rgba(60,142,224,.05),0 0 0 150px rgba(60,142,224,.035),0 0 0 245px rgba(60,142,224,.022);pointer-events:none}
+.hero .watermark{position:absolute;right:2.8%;bottom:-58px;font:900 310px/1 Arial,Helvetica,sans-serif;letter-spacing:-14px;color:rgba(143,214,255,.04);pointer-events:none;user-select:none}
+.hero .wrap{position:relative;z-index:2}
+.hpill{display:inline-flex;align-items:center;gap:9px;padding:7px 19px;border:1px solid rgba(128,198,250,.38);border-radius:999px;color:#C8E4FF;background:rgba(20,62,108,.42);font-size:13px;letter-spacing:.4px;backdrop-filter:blur(4px)}
+.hpill i{width:7px;height:7px;border-radius:50%;background:#63D7FF;box-shadow:0 0 0 4px rgba(99,215,255,.15)}
+h1{font-size:clamp(38px,4.6vw,68px);font-weight:800;line-height:1.2;letter-spacing:.5px;color:#fff;margin:26px 0 14px;text-shadow:0 3px 22px rgba(0,15,40,.25)}
+h1 .hl{display:inline-block;background:linear-gradient(92deg,#B8E8FF 0%,#6BC5FF 45%,#46AFFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hsub{font-size:clamp(18px,1.8vw,25px);color:#D0E4F6;font-weight:400;letter-spacing:.4px;line-height:1.5}
+.hlead{max-width:960px;margin-top:18px;color:#A9C3DC;font-size:15.5px;line-height:1.9}
+.hlead b{color:#DCEBFA;font-weight:600}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.pillar{display:block;border:1px solid rgba(132,194,242,.26);background:linear-gradient(155deg,rgba(42,97,153,.34),rgba(15,45,81,.38));border-radius:16px;padding:20px 24px 19px;color:#E3F2FF;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s;backdrop-filter:blur(5px)}
+.pillar:hover{transform:translateY(-4px);border-color:rgba(109,208,255,.72);background:linear-gradient(155deg,rgba(52,113,177,.45),rgba(16,49,88,.5));box-shadow:0 16px 36px rgba(0,8,25,.28)}
+.pillar .tag{font:700 11.5px Consolas,monospace;letter-spacing:1.5px;color:#67CDFF}
+.pillar h3{font-size:21px;margin:6px 0 7px;color:#fff;font-weight:700;letter-spacing:.3px}
+.pillar p{font-size:13.5px;color:#B6CEE2;line-height:1.8;min-height:73px}
+.pillar .go{display:inline-block;margin-top:11px;font-size:13.5px;color:#8FDAFF;font-weight:600}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:32px;border-top:1px solid rgba(151,195,235,.23);padding-top:22px;gap:18px}
+.hstat .num{font-size:33px;font-weight:800;color:#8FD4FF;letter-spacing:-.5px;line-height:1.2}
+.hstat .num small{font-size:14px;font-weight:600;color:#B7D5EE;margin-left:5px}
+.hstat .lab{font-size:13.5px;color:#D9E8F7;font-weight:600;margin-top:3px}
+.hstat .desc{font-size:12px;color:#84A7C8;line-height:1.6;margin-top:2px}
+.hmeta{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 28px;color:#86A7C4;font-size:12.5px}
+.hmeta b{color:#AEC9E0;font-weight:600}
+
+/* ---------- 通用章节 ---------- */
+.sec{padding:84px 0 54px;position:relative}
+.sec-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:14px}
+.sno{flex:0 0 54px;width:54px;height:54px;border-radius:14px;background:linear-gradient(145deg,var(--navy),#3A8ADE);color:#fff;font:700 20px Consolas,monospace;display:grid;place-items:center;box-shadow:0 6px 16px rgba(23,88,164,.24);letter-spacing:-.5px}
+.eyebrow{font:700 12px Consolas,monospace;letter-spacing:1.8px;color:#2986CB;margin-bottom:2px}
+.sec h2{font-size:clamp(26px,3vw,38px);line-height:1.36;color:var(--navy);font-weight:800;letter-spacing:.2px}
+.sechead-side{margin-left:auto;align-self:flex-end;color:var(--mut);font-size:13.5px;padding-bottom:5px;white-space:nowrap}
+.leadbox{margin:18px 0 28px;padding:16px 24px;background:#fff;border-left:4px solid var(--blue2);border-radius:0 14px 14px 0;box-shadow:var(--shadow);color:#334C68;font-size:15.3px;line-height:1.85}
+.leadbox b{color:var(--navy);font-weight:700}
+.subhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:46px 0 18px;font-size:22px;color:var(--navy);font-weight:800;letter-spacing:.2px}
+.subhead small{font-size:13px;color:var(--mut);font-weight:400;letter-spacing:0}
+.subhead:after{content:"";flex:1;min-width:30px;height:1px;background:linear-gradient(90deg,#CBDCEC,transparent)}
+.subhead .mini{display:inline-block;background:linear-gradient(135deg,#2D78CA,#42A2EA);color:#fff;border-radius:8px;padding:3px 10px;font-size:12px;font-weight:700;letter-spacing:1px}
+
+/* ---------- 01 模型展示 ---------- */
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0 24px}
+.fcard{positions:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px 20px 19px;box-shadow:0 3px 14px rgba(18,50,86,.04);border-top:3px solid var(--blue2);position:relative;transition:transform .22s,box-shadow .22s}
+.fcard:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.fcard:nth-child(2){border-top-color:#E4A23A}
+.fcard:nth-child(3){border-top-color:#1BA67A}
+.fcard:nth-child(4){border-top-color:#2BA8C4}
+.fcard .fico{width:40px;height:40px;border-radius:11px;background:#EAF4FE;color:#2478CC;display:grid;place-items:center;margin-bottom:11px}
+.fcard:nth-child(2) .fico{background:#FFF4E4;color:#C07C12}
+.fcard:nth-child(3) .fico{background:#E7F8F1;color:#128A64}
+.fcard:nth-child(4) .fico{background:#E6F7FB;color:#1A8FA8}
+.fcard .fico svg{width:22px;height:22px}
+.fcard h4{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.fcard p{font-size:13.2px;color:var(--mut);line-height:1.78}
+.fcard .no{position:absolute;right:15px;top:13px;font:700 25px Consolas,monospace;color:#E3EDF8;line-height:1}
+.elements{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px 21px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.elements .lab{font-weight:800;color:var(--navy);font-size:14px;margin-right:4px}
+.chip{font-size:12.8px;padding:5px 13px;border-radius:999px;background:#F1F7FD;border:1px solid #D8E6F3;color:#365879;white-space:nowrap;line-height:1.6}
+.chip b{color:#206FC1;font-weight:700}
+.chip.c2{background:#F0FAF6;border-color:#D3EEE2;color:#226953}
+.chip.c2 b{color:#118A66}
+.chip.c3{background:#FFF8EC;border-color:#F3E2C4;color:#795512}
+.chip.c3 b{color:#B87812}
+
+/* 嵌入的在线 3D 模块 */
+.module{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.modbar{display:flex;align-items:center;gap:10px;padding:11px 16px;background:linear-gradient(180deg,#FFFFFF,#F5FAFE);border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px;margin-right:4px}
+.dots i{width:9px;height:9px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#F17878}.dots i:nth-child(2){background:#F2BA52}.dots i:nth-child(3){background:#3DCC95}
+.modpath{font:12.5px Consolas,monospace;color:#7189A0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.openbtn{flex-shrink:0;background:linear-gradient(135deg,var(--navy),#2C6DB7);color:#fff;border-radius:10px;padding:8px 17px;font-size:12.8px;font-weight:700;white-space:nowrap;box-shadow:0 4px 12px rgba(24,78,142,.25);transition:.2s}
+.openbtn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.iframewrap{position:relative;height:760px;background:#E9F2FA}
+.iframewrap iframe{width:100%;height:100%;border:0;display:block}
+.iframe-hint{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:11px 18px;color:var(--mut);font-size:12.5px;line-height:1.7}
+.iframe-hint b{color:var(--navy)}
+.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22B985;margin-right:6px;box-shadow:0 0 0 3px rgba(34,185,133,.14)}
+
+/* 图集 */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.shot{grid-column:span 6;display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:zoom-in;padding:0;box-shadow:var(--shadow);transition:transform .24s,box-shadow .24s,border-color .24s;appearance:none}
+.shot:hover{transform:translateY(-4px);box-shadow:var(--shadow2);border-color:#9BCBEF}
+.shot.span12{grid-column:span 12}
+.shot .im{position:relative;display:block;overflow:hidden;background:#EEF4FA}
+.shot .im img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.shot:hover .im img{transform:scale(1.028)}
+.look{position:absolute;right:14px;top:14px;background:rgba(10,32,58,.76);color:#D9EDFF;font-size:12px;line-height:1.4;padding:5px 12px;border-radius:999px;backdrop-filter:blur(5px);white-space:nowrap;pointer-events:none}
+.shot .cap{display:flex;flex-direction:column;gap:2px;padding:14px 20px 16px}
+.shot .cap b{font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:.2px}
+.shot .cap span{font-size:13px;color:var(--mut);line-height:1.65}
+
+/* ---------- 02 3号墙设计 ---------- */
+#wall{background:linear-gradient(180deg,#F4F9FE 0%,#ECF7FB 34%,#EEF8F5 72%,#F4F7FB 100%);border-top:1px solid #E0EDF6}
+#wall .eyebrow{color:#1889A6}
+.wallfull{display:block;width:100%;border:1px solid #D5E5F0;background:#fff;border-radius:18px;overflow:hidden;padding:0;cursor:zoom-in;box-shadow:var(--shadow);position:relative;appearance:none}
+.wallfull img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.wallfull:hover img{transform:scale(1.012)}
+.wallfull .look{right:16px;top:16px}
+.wallnote{display:flex;justify-content:space-between;gap:10px 22px;flex-wrap:wrap;padding:11px 4px 0;color:#638098;font-size:12.5px}
+.wallnote b{color:var(--navy)}
+.wallnote .next{color:#1B7E9A;font-weight:600}
+.sixgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.topic{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue2);border-radius:14px;padding:16px 16px 15px;box-shadow:0 3px 12px rgba(18,50,86,.04);transition:transform .22s,box-shadow .22s}
+.topic:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.topic:nth-child(2){border-top-color:#2AB2D2}.topic:nth-child(3){border-top-color:#20A6C0}
+.topic:nth-child(4){border-top-color:#1BA67A}.topic:nth-child(5){border-top-color:#229B8E}
+.topic:nth-child(6){border-top-color:#4A70C2}
+.topic .tn{font:700 12px Consolas,monospace;color:#2B8FD1;letter-spacing:.8px}
+.topic h4{font-size:15.5px;color:var(--navy);font-weight:800;line-height:1.5;margin:3px 0 4px}
+.topic p{font-size:12.5px;color:var(--mut);line-height:1.7}
+.detail{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(270px,.82fr);gap:27px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-top:22px}
+.detail+.detail{margin-top:18px}
+.dimg{position:relative;display:block;border:0;padding:0;border-radius:12px;overflow:hidden;background:#EEF5FB;cursor:zoom-in;width:100%;appearance:none;box-shadow:0 3px 12px rgba(18,50,86,.08)}
+.dimg img{width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.dimg:hover img{transform:scale(1.025)}
+.dimg .look{right:12px;top:12px}
+.dtext{padding:4px 4px 2px 0}
+.dnum{font:700 11.5px Consolas,monospace;letter-spacing:1.4px;color:#2A8AC9}
+.dnum b{display:inline-block;font-size:19px;color:#1B6DB5;margin:0 2px;vertical-align:-1px}
+.dtext h3{font-size:22px;line-height:1.42;color:var(--navy);font-weight:800;margin:5px 0 14px;letter-spacing:.2px}
+.dlist{list-style:none}
+.dlist li{position:relative;padding:0 0 11px 16px}
+.dlist li:last-child{padding-bottom:0}
+.dlist li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:2px;background:linear-gradient(135deg,#39A5E8,#18A4B4)}
+.dlist b{display:block;font-size:14.2px;font-weight:800;color:var(--navy);line-height:1.65}
+.dlist span{display:block;font-size:13px;color:#4F6B84;line-height:1.78;margin-top:1px}
+
+/* ---------- 03 控制室设计 ---------- */
+#control{background:#F4F9F6;border-top:1px solid #E2EFE9}
+#control .eyebrow{color:#148B72}
+.ctrlfull{display:block;width:100%;background:#fff;border:1px solid #D5E7DC;border-radius:18px;overflow:hidden;padding:0;cursor:zoom-in;position:relative;box-shadow:var(--shadow);appearance:none}
+.ctrlfull img{width:100%;height:auto}
+.ctrlfull:hover{border-color:#95CDB8}
+.ctrlnote{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 3px 0;color:#5D7D71;font-size:12.5px}
+.ctrlnote b{color:#1C6C59}
+.ctrlside .dnum{color:#1A8B73}
+.ctrlside .dnum b{color:#14836A}
+.ctrlside .dlist li:before{background:linear-gradient(135deg,#24B38A,#3CA6DE)}
+.ctrlmain .dnum{color:#1C7CAF}
+.ctrlmain .dnum b{color:#146FA2}
+.callout{margin-top:18px;padding:13px 19px;background:#fff;border:1px dashed #B9D8CB;border-radius:13px;color:#47685D;font-size:13.3px;display:flex;gap:10px;align-items:flex-start}
+.callout .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#1BA67A;margin-top:8px}
+.callout b{color:#115C4B}
+.backlink{color:#147A65;font-weight:700;white-space:nowrap}
+.backlink:hover{text-decoration:underline}
+
+/* ---------- 04 资料与入口 ---------- */
+#files{background:radial-gradient(ellipse 900px 540px at 82% 10%,rgba(42,130,222,.32),transparent 68%),linear-gradient(135deg,#081B34 0%,#0E2948 55%,#123A61 100%);color:#E8F2FF;padding:78px 0 76px;position:relative;overflow:hidden}
+#files:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(150,205,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(150,205,255,.045) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+#files .wrap{position:relative;z-index:2}
+.feyebrow{font:700 12px Consolas,monospace;letter-spacing:1.8px;color:#66CDFF;margin-bottom:4px}
+#files h2{font-size:clamp(25px,2.8vw,36px);font-weight:800;line-height:1.4;color:#fff}
+#files .flead{color:#A9C5DE;font-size:15px;max-width:860px;margin-top:11px;line-height:1.85}
+.filegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.filecard{display:flex;flex-direction:column;gap:9px;border:1px solid rgba(137,197,245,.26);background:linear-gradient(155deg,rgba(42,97,153,.32),rgba(15,45,81,.38));border-radius:16px;padding:21px 22px;transition:transform .24s,border-color .24s,background .24s;backdrop-filter:blur(5px)}
+.filecard:hover{transform:translateY(-4px);border-color:rgba(110,210,255,.74);background:linear-gradient(155deg,rgba(52,113,177,.42),rgba(16,49,88,.48))}
+.filecard .fic{width:43px;height:43px;border-radius:11px;display:grid;place-items:center;background:rgba(82,180,248,.16);color:#8FDBFF;font:800 12px Consolas,monospace;letter-spacing:.4px;border:1px solid rgba(115,196,245,.25)}
+.filecard h3{font-size:19px;color:#fff;font-weight:700}
+.filecard p{font-size:13px;color:#B3CEE4;line-height:1.8;flex:1}
+.filecard .goText{color:#8BDAFF;font-size:13.5px;font-weight:700}
+.sharerow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:24px;color:#91B3D0;font-size:13px}
+.copybtn{border:1px solid rgba(131,197,247,.4);background:rgba(26,64,107,.4);color:#C5E4FF;font-size:13px;padding:8px 17px;border-radius:10px;cursor:pointer;transition:.2s}
+.copybtn:hover{background:rgba(44,97,155,.5);border-color:rgba(125,210,255,.75)}
+.ok{color:#7CE3C3}
+
+/* ---------- 页脚 ---------- */
+.footer{background:#06182D;color:#7F9EBB;font-size:12.5px;padding:25px 0 27px;border-top:1px solid rgba(129,180,226,.16)}
+.footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.footer b{color:#B4CEE3;font-weight:700}
+.footer .fr{font-family:Consolas,monospace;color:#6989A7;white-space:nowrap}
+
+/* ---------- 图片灯箱 ---------- */
+.lb{position:fixed;inset:0;z-index:300;background:rgba(5,14,28,.95);display:none;flex-direction:column;color:#E8F2FC;user-select:none}
+.lb.open{display:flex}
+.lb-bar{display:flex;align-items:center;gap:16px;padding:13px 18px;border-bottom:1px solid rgba(153,200,240,.16);background:rgba(9,24,43,.66)}
+.lb-title{font-size:14.5px;font-weight:600;color:#E0EEFC;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.lb-tools{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.lb-tools button{border:1px solid rgba(145,195,238,.28);background:rgba(255,255,255,.07);color:#DAEBFC;border-radius:8px;height:32px;padding:0 11px;font-size:13px;cursor:pointer;transition:.18s}
+.lb-tools button:hover{background:rgba(255,255,255,.16);border-color:rgba(145,207,252,.62)}
+.lb-tools .pct{display:inline-block;min-width:48px;text-align:center;font:600 12px Consolas,monospace;color:#8FD4FF}
+.lb-tools .close{font-size:20px;padding:0 12px;background:rgba(227,92,70,.17);border-color:rgba(255,130,112,.3);color:#FFD8D0}
+.lb-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:grab;touch-action:none;padding:10px 62px 12px}
+.lb-stage.grabbing{cursor:grabbing}
+.lb-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transform-origin:center center;will-change:transform;pointer-events:none;box-shadow:0 18px 70px rgba(0,0,0,.42);border-radius:4px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);border:1px solid rgba(154,201,242,.25);background:rgba(12,32,55,.6);color:#E8F3FE;width:42px;height:72px;border-radius:12px;display:grid;place-items:center;font-size:33px;line-height:1;cursor:pointer;z-index:3;transition:.2s}
+.lb-nav:hover{background:rgba(43,92,145,.68)}
+.lb-prev{left:12px}.lb-next{right:12px}
+.lb-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 20px 12px;border-top:1px solid rgba(153,200,240,.15);color:#7F9DBC;font-size:12px;background:rgba(6,17,31,.72)}
+.lb-foot #lbCount{font-family:Consolas,monospace;color:#86D5FF}
+.lb-hide{display:none}
+body.lb-open{overflow:hidden}
+#toTop{position:fixed;right:20px;bottom:22px;width:42px;height:42px;border-radius:12px;border:1px solid #C7DDEE;background:rgba(255,255,255,.92);color:#1B69B3;font-size:19px;cursor:pointer;box-shadow:0 6px 18px rgba(20,60,100,.13);opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;z-index:110;display:none}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+
+/* ---------- 入场动效 ---------- */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .shot,.pillar,.fcard,.topic,.filecard{transition:none}
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1100px){
+  .sechead-side{display:none}
+  .fgrid{grid-template-columns:repeat(2,1fr)}
+  .sixgrid{grid-template-columns:repeat(3,1fr)}
+  .detail{grid-template-columns:1fr;gap:18px}
+  .dtext{padding:0 3px 4px}
+}
+@media (max-width:900px){
+  .topnav .wrap{height:58px;gap:10px}
+  .brand{font-size:14.5px}
+  .brand small{display:none}
+  .ver{display:none}
+  .links a{font-size:12.5px;padding:6px 10px}
+  .hero{padding:108px 0 60px}
+  .hlead{font-size:14.5px}
+  .pillars{grid-template-columns:1fr;gap:13px;margin-top:27px}
+  .pillar{padding:17px 21px}
+  .pillar p{min-height:0}
+  .hstats{grid-template-columns:repeat(2,1fr);row-gap:17px}
+  .sec{padding:64px 0 46px}
+  .sno{flex-basis:47px;width:47px;height:47px;border-radius:12px;font-size:18px}
+  .sec-head{gap:13px}
+  .gallery .shot{grid-column:span 12}
+  .filegrid{grid-template-columns:1fr}
+  .iframewrap{height:70vh;min-height:460px}
+  .lb-stage{padding:8px 46px}
+  .lb-nav{width:34px;height:60px;font-size:26px}
+  .lb-prev{left:5px}.lb-next{right:5px}
+  .lb-title{font-size:12.5px}
+  .lb-tools button{height:29px;padding:0 9px;font-size:12px}
+  #toTop{display:block;right:13px;bottom:15px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 17px}
+  .topnav .wrap{gap:7px}
+  .brand{font-size:13px;gap:0}
+  .brand .bname{display:none}
+  .links{margin-left:auto;flex:1;justify-content:flex-end}
+  .links a b{display:none}
+  .links a{padding:6px 7px;font-size:12px}
+  .elements{padding:14px 16px;gap:8px}
+  .chip{white-space:normal;max-width:100%;line-height:1.6}
+  .fgrid{grid-template-columns:1fr}
+  .sixgrid{grid-template-columns:repeat(2,1fr)}
+  .leadbox{padding:14px 17px;font-size:14px}
+  .iframewrap{height:64vh;min-height:400px}
+  .modpath{font-size:11px}
+  .openbtn{padding:7px 11px;font-size:11.5px}
+  .dtext h3{font-size:20px}
+  .lb-tools #lbReset,.lb-tools .lbl{display:none}
+  .lb-bar{padding:10px 11px;gap:8px}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="topnav" id="topnav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="返回顶部"><span class="mark"></span><span class="bname">青白江掺混站</span> <small>· 方案汇报</small></a>
+    <nav class="links" id="links" aria-label="页面章节导航">
+      <a href="#model"><b>01</b>模型展示</a>
+      <a href="#wall"><b>02</b>3号墙设计</a>
+      <a href="#control"><b>03</b>控制室设计</a>
+      <a href="#files"><b>04</b>汇报资料</a>
+    </nav>
+    <span class="ver">V1.0 · 2026-12</span>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="halo"></div>
+  <div class="watermark">H₂</div>
+  <div class="wrap">
+    <span class="hpill"><i></i>方案汇报 · 三维模型 × 墙面设计</span>
+    <h1>青白江掺混站<br><span class="hl">三维模型与墙面设计</span></h1>
+    <p class="hsub">看得清的三维场站 · 讲得明的 3 号墙长卷 · 记得住的控制室立面</p>
+    <p class="hlead">把围墙内的场站搬进屏幕，再把墙面设计原稿放到眼前。先用五组高清渲染展示 <b>全站总览、3 号混气撬、工艺管组、长管拖车停车区与控制室</b>；再单独放大 <b>3 号墙设计长卷</b> 与 <b>控制室两面立面</b>，让 3D 里看不清的文字、图形和品牌细节，一页页讲明白。</p>
+
+    <div class="pillars">
+      <a class="pillar" href="#model">
+        <div class="tag">BOOK 01 · 3D MODEL</div>
+        <h3>三维模型展示</h3>
+        <p>全站总览、3 号混气撬、工艺管组、长管拖车停车区与控制室，五组高清渲染加可交互模型，一张图看清场站全貌。</p>
+        <span class="go">进入模型展示 ↗</span>
+      </a>
+      <a class="pillar" href="#wall">
+        <div class="tag">BOOK 02 · WALL NO.3</div>
+        <h3>3号墙设计</h3>
+        <p>一条长卷从入口 LED 屏讲到项目实施计划：企业简介、项目定位、建设内容与特点、项目意义、品牌收尾全在其中。</p>
+        <span class="go">进入长卷设计 ↗</span>
+      </a>
+      <a class="pillar" href="#control">
+        <div class="tag">BOOK 03 · CONTROL ROOM</div>
+        <h3>控制室设计</h3>
+        <p>西墙侧立面与南侧主立面分别设计、同步落位。白底竖纹板房搭配蓝色窄檐口，用同一套蓝绿品牌语言统一气质。</p>
+        <span class="go">进入立面设计 ↗</span>
+      </a>
+    </div>
+
+    <div class="hstats">
+      <div class="hstat"><div class="num">3<small>大板块</small></div><div class="lab">模型 · 墙面 · 控制室</div><div class="desc">从整体空间到设计细节逐层展开</div></div>
+      <div class="hstat"><div class="num">11<small>处标注</small></div><div class="lab">在线模型可点击定位</div><div class="desc">点击白底蓝点标签可自动飞到对应设备</div></div>
+      <div class="hstat"><div class="num">4<small>张放大</small></div><div class="lab">3 号墙长卷分段细读</div><div class="desc">全幅原稿 + 四张局部高清放大</div></div>
+      <div class="hstat"><div class="num">2<small>面立面</small></div><div class="lab">控制室西墙 × 南墙</div><div class="desc">西墙主题立面 + 南墙项目主立面</div></div>
+    </div>
+    <div class="hmeta">
+      <span><b>适用项目</b>　青白江欧产城燃气掺混低碳利用及配套城镇燃气管网项目</span>
+      <span><b>汇报形式</b>　独立 HTML 长页 · 无需登录</span>
+      <span><b>模型口径</b>　按可见外观重建，非测绘成果</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 01 MODEL -->
+<section class="sec" id="model">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sno">01</div>
+      <div>
+        <div class="eyebrow">BOOK 01 · STATION 3D MODEL</div>
+        <h2>三维模型展示：一座可旋转、可点看的场站</h2>
+      </div>
+      <div class="sechead-side">实景重建 · 在线可交互 · 非测绘成果</div>
+    </div>
+    <div class="leadbox reveal">以航拍及现场照片重建的<b>围墙内场站三维模型</b>：蓝白两台长管拖车倒车入位，3 号混气撬与工艺管组按参考逐一细化，控制室两面品牌设计同步落位，消火栓、检查井、水表井、雨水口与双挑臂路灯等站区配套一应俱全。</div>
+
+    <div class="fgrid">
+      <div class="fcard reveal"><span class="no">01</span><div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 3.5 7.2v9.6L12 21l8.5-4.2V7.2L12 3Z"/><path d="M3.5 7.2 12 11.5l8.5-4.3M12 11.5V21"/></svg></div><h4>全站总览</h4><p>围墙院落、制氮机、两列柜体、拖车停车位、控制室与前院一次看全，11 处标注可点击定位。</p></div>
+      <div class="fcard reveal"><span class="no">02</span><div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h8a2 2 0 0 0 2-2V4M3 12h15M3 16h6a2 2 0 0 1 2 2v2M12 12v4M18 8h3v8h-3M21 12h-4"/></svg></div><h4>核心工艺</h4><p>3 号混气撬与工艺管组：三列黄色主管、手轮阀、压力表、法兰螺栓与支架清晰可辨，细节层次丰富。</p></div>
+      <div class="fcard reveal"><span class="no">03</span><div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 16V8a1 1 0 0 1 1-1h9v10H3ZM13 10h4l4 4v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h4>长管拖车停车区</h4><p>蓝、白两台氢气管束车倒车入位，3×3 排列长管、蓝色笼式框架、挡轮块与黄色停车标线一一落位。</p></div>
+      <div class="fcard reveal"><span class="no">04</span><div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 20V9l9-5 9 5v11M8 20v-7h8v7M2 20h20M6 9.5h12"/></svg></div><h4>控制室与配套设施</h4><p>实拍重建控制室，室外消火栓、检查井、水表井、雨水口与双挑臂路灯等配套全部落位。</p></div>
+    </div>
+
+    <div class="elements reveal">
+      <span class="lab">模型内已包含</span>
+      <span class="chip"><b>工艺设备</b>　3 号混气撬 · 工艺管组 · 配套柜列 · 制氮机 · 卸气柱</span>
+      <span class="chip c2"><b>车辆</b>　长管拖车 ×2（蓝 / 白，倒车入位）</span>
+      <span class="chip"><b>建筑</b>　控制室及附房 · 院墙与地坪</span>
+      <span class="chip c3"><b>安全设施</b>　室外消火栓 ×3 · 双挑臂路灯 ×6 · 雨水口 ×4</span>
+      <span class="chip c2"><b>给排水</b>　水表井 J1 · 污水检查井 W1–W4 · 雨水检查井 Y1–Y4</span>
+    </div>
+
+    <div class="subhead reveal"><span class="mini">LIVE</span>可交互在线模型 <small>与汇报网页相互独立 · 新窗口也能直接打开</small></div>
+    <div class="module reveal">
+      <div class="modbar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="modpath">modules/station-3d.html · 围墙内场站三维查看器（公开免登录）</span>
+        <a class="openbtn" href="https://xlili0207-ui.github.io/hydrogen-station-3d/" target="_blank" rel="noopener">新窗口全屏打开 ↗</a>
+      </div>
+      <div class="iframewrap">
+        <iframe src="https://xlili0207-ui.github.io/hydrogen-station-3d/" title="青白江掺混站可交互三维模型" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <div class="iframe-hint">
+        <span><span class="pulse"></span><b>操作提示</b>　左键拖动旋转 · 滚轮缩放 · 右键平移 · 点击白底标签自动飞到对应设备</span>
+        <span>顶部按钮可切换视角、开关标注与查看墙面设计图</span>
+      </div>
+    </div>
+
+    <div class="subhead reveal">模型高清渲染 <small>点击任意一张进入全屏 · 可滚轮放大与拖动平移</small></div>
+    <div class="gallery">
+      <button type="button" class="shot span12 reveal" data-full="assets/model_overview.jpg" data-cap="全站总览 · 围墙、工艺区、停车区、控制室一次看全">
+        <span class="im"><img src="assets/model_overview.jpg" width="2560" height="1394" alt="青白江掺混站全站三维模型总览" loading="lazy"><span class="look">点击放大 ⤢</span></span>
+        <span class="cap"><b>全站总览</b><span>围墙内场站整体模型 · 11 处可交互标注，一图看清工艺区、停车区与控制室的位置关系</span></span>
+      </button>
+      <button type="button" class="shot reveal" data-full="assets/model_rack3.jpg" data-cap="3 号混气撬 · 三列主管、手轮阀、压力表、法兰与支架">
+        <span class="im"><img src="assets/model_rack3.jpg" width="2560" height="1394" alt="3号混气撬设备细节渲染" loading="lazy"><span class="look">点击放大 ⤢</span></span>
+        <span class="cap"><b>3 号混气撬 · 设备细节</b><span>黄色主管成组并排，红色放散立管穿行其间，阀门、压力表、法兰螺栓与支架层次丰富</span></span>
+      </button>
+      <button type="button" class="shot reveal" data-full="assets/model_pipegroup.jpg" data-cap="工艺管组 · 三条黄色主管横贯站区，红色细管沿上方并行">
+        <span class="im"><img src="assets/model_pipegroup.jpg" width="2560" height="1394" alt="工艺管组横向管线渲染" loading="lazy"><span class="look">点击放大 ⤢</span></span>
+        <span class="cap"><b>工艺管组 · 站区横向管线</b><span>三条黄色主管沿站区横向铺开，法兰、弯头、变径立式筒体与红色细管形成清晰的空间秩序</span></span>
+      </button>
+      <button type="button" class="shot reveal" data-full="assets/model_parking.jpg" data-cap="长管拖车停车区 · 蓝白双车倒车入位，车头朝向道路">
+        <span class="im"><img src="assets/model_parking.jpg" width="2560" height="1394" alt="长管拖车停车区蓝白双车渲染" loading="lazy"><span class="look">点击放大 ⤢</span></span>
+        <span class="cap"><b>长管拖车停车区 · 倒车入位</b><span>蓝色、米白色两台管束车并排倒进车位：3×3 长管配灰箍带，笼式蓝色框架与挡轮块清晰可见</span></span>
+      </button>
+      <button type="button" class="shot reveal" data-full="assets/model_control.jpg" data-cap="控制室模型 · 实拍重建的板房形制与两面品牌设计">
+        <span class="im"><img src="assets/model_control.jpg" width="2560" height="1394" alt="控制室三维模型近景" loading="lazy"><span class="look">点击放大 ⤢</span></span>
+        <span class="cap"><b>控制室 · 实拍重建</b><span>白色竖纹夹芯板墙、蓝色窄檐口、浅灰金属屋面，球机、落水管、墙脚勒脚与门前台阶按实景补齐</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 02 WALL NO.3 -->
+<section class="sec" id="wall">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sno">02</div>
+      <div>
+        <div class="eyebrow">BOOK 02 · WALL NO.3 · CULTURE WALL</div>
+        <h2>3号墙设计：一条长卷，讲完整个项目故事</h2>
+      </div>
+      <div class="sechead-side">设计师原稿 · 高清单独呈现</div>
+    </div>
+    <div class="leadbox reveal">3 号墙以<b>长卷式文化墙</b>展开：从入口的 90 寸 LED 信息屏与企业简介出发，沿着中博氢能的项目定位、建设内容、项目特点，一路走到项目意义与实施计划，最后以“氢进万家 绿动中国”品牌收尾。3D 场景里字太小，这里把原稿放大单独看。</div>
+
+    <div class="subhead reveal"><span class="mini">FULL</span>完整长卷原稿 <small>含 2455mm 定位尺寸与 1750mm 身高参考 · 点击全屏查看</small></div>
+    <button type="button" class="wallfull reveal" data-full="assets/wall3_full.jpg" data-cap="3号墙设计 · 完整长卷原稿（4831 × 867）">
+      <img src="assets/wall3_full.jpg" width="4831" height="867" alt="3号墙设计完整长卷：入口LED屏、企业简介、项目介绍、建设内容、项目特点、项目意义与实施计划" loading="lazy">
+      <span class="look">点击查看高清长卷 ⤢</span>
+    </button>
+    <div class="wallnote reveal">
+      <span><b>▲ 设计原稿全幅</b>　左侧灰色人像为 1750mm 身高参考，顶部红色标注 2455mm</span>
+      <span class="next">信息量较大，下方已分为 4 段放大 ↓</span>
+    </div>
+
+    <div class="subhead reveal">长卷内容结构 <small>六大板块，层层展开</small></div>
+    <div class="sixgrid reveal">
+      <div class="topic"><div class="tn">01</div><h4>入口形象</h4><p>90 寸 LED 信息屏 · 身高与定位比例参考</p></div>
+      <div class="topic"><div class="tn">02</div><h4>企业简介</h4><p>四川博能燃气 · 16 家燃气主业子公司 · 核心数据</p></div>
+      <div class="topic"><div class="tn">03</div><h4>项目介绍及定位</h4><p>中博氢能 · “氢能 + 天然气” · 全链条一站式服务</p></div>
+      <div class="topic"><div class="tn">04</div><h4>建设内容与特点</h4><p>新建 / 主要设施 · 三大项目特点 · 工艺亮点</p></div>
+      <div class="topic"><div class="tn">05</div><h4>项目意义</h4><p>示范效应 · 减碳价值 · 技术价值 · 行业价值</p></div>
+      <div class="topic"><div class="tn">06</div><h4>实施计划</h4><p>备案 → 开工建设 → 建成并试运行 · 掺氢目标</p></div>
+    </div>
+
+    <div class="subhead reveal"><span class="mini">DETAIL</span>分段细读 <small>四张局部放大，与全幅长卷一一对应</small></div>
+
+    <article class="detail reveal">
+      <button type="button" class="dimg" data-full="assets/wall3_detail_01.jpg" data-cap="3号墙局部放大 01 · 入口形象与企业简介">
+        <img src="assets/wall3_detail_01.jpg" width="1270" height="795" alt="3号墙局部放大一：90寸LED信息屏与企业简介" loading="lazy"><span class="look">放大细读 ⤢</span>
+      </button>
+      <div class="dtext">
+        <div class="dnum">局部放大 <b>01</b> / 04</div>
+        <h3>入口形象 · 企业简介</h3>
+        <ul class="dlist">
+          <li><b>入口形象</b><span>90 寸 LED 信息屏（2020×1160mm）；左侧灰底蓝色人像为 1750mm 身高参考，顶部红字标注 2455mm 定位尺寸。</span></li>
+          <li><b>企业简介</b><span>四川博能燃气股份有限公司：跨区域经营的集团化燃气经营企业，拥有 16 家燃气主业子公司。</span></li>
+          <li><b>核心数据</b><span>天然气用户 100+ 万户 · 覆盖人口 1000+ 万人 · 天然气年销售量 3.5+ 亿立方米 · 运营燃气管网 22000+ 公里。</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="detail reveal">
+      <button type="button" class="dimg" data-full="assets/wall3_detail_02.jpg" data-cap="3号墙局部放大 02 · 企业矩阵与项目介绍定位">
+        <img src="assets/wall3_detail_02.jpg" width="1150" height="795" alt="3号墙局部放大二：中博氢能、气源生态与项目介绍及定位" loading="lazy"><span class="look">放大细读 ⤢</span>
+      </button>
+      <div class="dtext">
+        <div class="dnum">局部放大 <b>02</b> / 04</div>
+        <h3>企业矩阵 · 项目介绍与定位</h3>
+        <ul class="dlist">
+          <li><b>中博氢能</b><span>中博氢能能源科技有限公司，2024 年 12 月 17 日成立；专注城市燃气低碳化整体解决方案。</span></li>
+          <li><b>气源生态</b><span>氢能、天然气、煤制气、生物质、多元富能气，以“氢能 + 天然气”为核心示意，形成多气源低碳利用路径。</span></li>
+          <li><b>一站式服务</b><span>等离子制氢、多元富能气利用、天然气掺氢、碳资产开发、能源站建设、氢能冷热电联供。</span></li>
+          <li><b>项目介绍及定位</b><span>右侧蓝色竖栏以产业园鸟瞰图与 CH₄ 图形，点出青白江项目的示范定位。</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="detail reveal">
+      <button type="button" class="dimg" data-full="assets/wall3_detail_03.jpg" data-cap="3号墙局部放大 03 · 建设内容与项目特点">
+        <img src="assets/wall3_detail_03.jpg" width="1360" height="795" alt="3号墙局部放大三：建设内容、项目特点、政策支撑" loading="lazy"><span class="look">放大细读 ⤢</span>
+      </button>
+      <div class="dtext">
+        <div class="dnum">局部放大 <b>03</b> / 04</div>
+        <h3>建设内容 · 项目特点</h3>
+        <ul class="dlist">
+          <li><b>建设内容</b><span>按“新建 / 主要设施”分栏：项目占地 5.26 亩，设计掺氢能力 35 万 Nm³/d。</span></li>
+          <li><b>项目特点</b><span>高压管束车移动供氢“灵活补能”；采用多气源供给模式；多撬并联运行并申报能源行业科技创新成果。</span></li>
+          <li><b>工艺亮点</b><span>工艺集成、智能精掺、降本提品质、快速接卸、专利保障安全、低碳环保。</span></li>
+          <li><b>政策支撑</b><span>底部配有国家及地方氢能产业相关政策文件缩略图。</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="detail reveal">
+      <button type="button" class="dimg" data-full="assets/wall3_detail_04.jpg" data-cap="3号墙局部放大 04 · 项目意义与实施计划">
+        <img src="assets/wall3_detail_04.jpg" width="1381" height="795" alt="3号墙局部放大四：项目意义、实施计划与氢进万家品牌收束" loading="lazy"><span class="look">放大细读 ⤢</span>
+      </button>
+      <div class="dtext">
+        <div class="dnum">局部放大 <b>04</b> / 04</div>
+        <h3>项目意义 · 实施计划</h3>
+        <ul class="dlist">
+          <li><b>项目意义</b><span>从示范效应、减碳价值、技术价值、行业价值四个维度展开；年降碳量标注为 10329 吨。</span></li>
+          <li><b>实施计划</b><span>2025.12.22 备案 → 2026.06 开工建设 → 2026.12 建成并试运行。</span></li>
+          <li><b>掺氢目标</b><span>运行初期掺氢比为 3%，在保证安全前提下逐步提高，上限 ≤10%。</span></li>
+          <li><b>品牌收束</b><span>“氢进万家 绿动中国”标识、H₂/CH₄ 分子图形与蓝绿飘带贯穿画面。</span></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ 03 CONTROL ROOM -->
+<section class="sec" id="control">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sno">03</div>
+      <div>
+        <div class="eyebrow">BOOK 03 · CONTROL ROOM · FACADE DESIGN</div>
+        <h2>控制室设计：两面立面，一套蓝绿品牌语言</h2>
+      </div>
+      <div class="sechead-side">西墙侧立面 × 南墙主立面</div>
+    </div>
+    <div class="leadbox reveal">控制室为白色竖纹装配式板房、蓝色窄檐口与浅灰金属屋面。设计以<b>西墙“氢进万家 绿动中国”主题立面</b>定调，在<b>南墙主立面</b>展开项目全称、透光门窗与氢能产业图景；两面立面在模型里已经同步落位，这里按原稿完整放大。</div>
+
+    <div class="subhead reveal"><span class="mini">BOTH</span>双立面连续展开 <small>左：西墙侧立面　右：南墙主立面 · 点击全屏查看</small></div>
+    <button type="button" class="ctrlfull reveal" data-full="assets/control_full.png" data-cap="控制室设计 · 双立面连续展开原稿（西墙 + 南墙）">
+      <img src="assets/control_full.png" width="1886" height="311" alt="控制室两面外墙设计连续展开：左侧为氢进万家主题侧立面，右侧为主立面" loading="lazy">
+      <span class="look">点击放大原稿 ⤢</span>
+    </button>
+    <div class="ctrlnote reveal"><span><b>← 西墙侧立面</b>　“氢进万家 绿动中国”主题</span><span><b>南墙主立面 →</b>　项目名称 + 产业图景</span></div>
+
+    <div class="subhead reveal">分面细读 <small>一面讲故事，一面亮身份</small></div>
+
+    <article class="detail ctrlside reveal">
+      <button type="button" class="dimg" data-full="assets/control_side.png" data-cap="控制室设计 · 西墙侧立面（氢进万家 绿动中国）">
+        <img src="assets/control_side.png" width="659" height="311" alt="控制室西墙侧立面设计：氢进万家绿动中国主标语与蓝绿飘带" loading="lazy"><span class="look">放大细读 ⤢</span>
+      </button>
+      <div class="dtext">
+        <div class="dnum">立面 <b>01</b> · 西墙侧立面</div>
+        <h3>氢进万家 · 绿动中国</h3>
+        <ul class="dlist">
+          <li><b>主标语</b><span>“氢进万家 绿动中国”蓝绿渐变主标题，蓝色飘带与绿色圆弧环抱，构成整个立面的视觉中心。</span></li>
+          <li><b>两行口号</b><span>构建“氢能·城市燃气共同体”；推动燃气领域用能终端绿色能源低碳转型。</span></li>
+          <li><b>顶部通栏</b><span>深蓝色通栏标注“国家氢能综合应用试点 / 新疆—成渝地区双城经济圈城市群”。</span></li>
+          <li><b>立面构成</b><span>白色竖纹墙面上保留一扇灰色单门，蓝色与绿色飘带从门侧起笔，向右舒展收束。</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="detail ctrlmain reveal">
+      <button type="button" class="dimg" data-full="assets/control_main.png" data-cap="控制室设计 · 南墙主立面（项目名称与氢能产业图景）">
+        <img src="assets/control_main.png" width="1176" height="311" alt="控制室南墙主立面设计：项目全称通栏、双格采光窗、双开门、单开门与氢分子图形" loading="lazy"><span class="look">放大细读 ⤢</span>
+      </button>
+      <div class="dtext">
+        <div class="dnum">立面 <b>02</b> · 南墙主立面</div>
+        <h3>项目名称 + 氢能产业图景</h3>
+        <ul class="dlist">
+          <li><b>通栏项目名称</b><span>青白江欧产城燃气掺混低碳利用及配套城镇燃气管网项目。</span></li>
+          <li><b>门窗秩序</b><span>双格采光窗 ×2、双开门、单开门沿立面依次排布，白色窗台与灰门形成干净的节奏。</span></li>
+          <li><b>品牌识别</b><span>右侧“氢进万家 绿动中国”标识、氢分子 H 圈图形与 H₂/CH₄ 化学符号点缀。</span></li>
+          <li><b>蓝绿飘带</b><span>蓝、绿两条飘带自右下角向上扬起，贯穿立面右侧，成为最醒目的视觉记忆点。</span></li>
+        </ul>
+        <div class="callout"><span class="dot"></span><span><b>模型同步落位</b>　两面外墙设计已贴入控制室 3D 模型；在模型中可同角度对照施工细节。　<a class="backlink" href="#model">回看模型 ↑</a></span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ 04 FILES -->
+<section id="files">
+  <div class="wrap">
+    <div class="feyebrow">04 / DELIVERABLES &amp; LINKS</div>
+    <h2>资料与入口：在线看模型，离线带资料</h2>
+    <p class="flead">本页是独立 HTML 汇报长页，不替代也不改动原有 3D 演示。以下入口全部公开免登录；也可以下载可编辑 PPT 或放映版 PDF，带回会场继续讲。</p>
+    <div class="filegrid">
+      <a class="filecard reveal" href="https://xlili0207-ui.github.io/hydrogen-station-3d/" target="_blank" rel="noopener">
+        <div class="fic">3D</div>
+        <h3>可交互三维模型</h3>
+        <p>旋转、缩放、平移；11 处标注点击定位；支持标注开关与一键切换视角。始终保留原始3D演示入口，不受本汇报页影响。</p>
+        <span class="goText">打开交互模型 ↗</span>
+      </a>
+      <a class="filecard reveal" href="assets/downloads/qingbaijiang-station-report.pptx" download="青白江掺混站_方案汇报_模型与墙面设计.pptx">
+        <div class="fic">PPT</div>
+        <h3>方案汇报 PPT · 可编辑</h3>
+        <p>16 : 9 · 16 页 · 含讲者备注。分为模型展示、3 号墙设计全幅 + 4 段放大、控制室双立面整体 + 2 面放大。</p>
+        <span class="goText">下载 PPTX（约 5.1 MB）↓</span>
+      </a>
+      <a class="filecard reveal" href="assets/downloads/qingbaijiang-station-report.pdf" target="_blank" rel="noopener">
+        <div class="fic">PDF</div>
+        <h3>方案汇报 PDF · 放映版</h3>
+        <p>同版 16 页，适合直接投屏、打印或发送。设计画面保持原图比例，文字与图形细节清晰。</p>
+        <span class="goText">打开 / 下载 PDF（约 3.4 MB）↗</span>
+      </a>
+    </div>
+    <div class="sharerow">
+      <button type="button" class="copybtn" id="copyLink">复制本页链接</button>
+      <span id="copyMsg">分享给同事即可打开，无需注册或登录</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div><b>青白江掺混站 · 三维模型与墙面设计</b>　｜　3号墙设计、控制室设计图文数据以项目方提供原稿为准；三维模型按可见外观重建，非测绘成果。</div>
+    <div class="fr">独立 HTML 汇报长页 · 公开免登录　|　V1.0 · 2026-12-24</div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="返回顶部">↑</button>
+
+<!-- 全屏图片查看器 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-hidden="true" aria-label="高清图片查看器">
+  <div class="lb-bar">
+    <div class="lb-title" id="lbTitle">图片预览</div>
+    <div class="lb-tools">
+      <button type="button" id="lbOut" aria-label="缩小">−</button>
+      <span class="pct" id="lbPct">100%</span>
+      <button type="button" id="lbIn" aria-label="放大">＋</button>
+      <button type="button" id="lbReset">适应屏幕</button>
+      <button type="button" id="lbClose" class="close" aria-label="关闭">×</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt="" draggable="false"></div>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+  <div class="lb-foot"><span id="lbCount">1 / 16</span><span>滚轮缩放　·　按住拖动平移　·　← → 切换　·　Esc 关闭</span></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* ---------- 滚动进度 / 导航 / 回到顶部 ---------- */
+  var prog=$('#prog'), nav=$('#topnav'), toTop=$('#toTop');
+  var secs=['model','wall','control','files'].map(function(id){return document.getElementById(id)});
+  var navlinks=$$('#links a');
+  var ticking=false;
+  function onScroll(){
+    var y=window.scrollY||window.pageYOffset||0;
+    var max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    prog.style.width=Math.min(100,Math.max(0,y/max*100))+'%';
+    nav.classList.toggle('scrolled',y>8);
+    toTop.classList.toggle('show',y>720);
+    var cur='';
+    for(var i=0;i<secs.length;i++){ if(y>=secs[i].offsetTop-window.innerHeight*0.36) cur=secs[i].id; }
+    navlinks.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
+    ticking=false;
+  }
+  function requestScroll(){ if(!ticking){ ticking=true; window.requestAnimationFrame(onScroll); } }
+  window.addEventListener('scroll',requestScroll,{passive:true});
+  window.addEventListener('resize',requestScroll);
+  window.addEventListener('load',onScroll);
+  onScroll();
+  toTop.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+
+  /* ---------- 入场显露 ---------- */
+  var reveals=$$('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  }else{ reveals.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* ---------- 高清图片查看器（点击全屏 · 滚轮缩放 · 拖动平移 · 左右切换） ---------- */
+  var triggers=$$('[data-full]');
+  var lb=$('#lb'), lbImg=$('#lbImg'), lbTitle=$('#lbTitle'), lbPct=$('#lbPct'), lbCount=$('#lbCount'), stage=$('#lbStage');
+  var idx=-1, scale=1, tx=0, ty=0, drag=null;
+  var MIN=0.5, MAX=8;
+  var lastFocus=null;
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  function apply(){
+    lbImg.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';
+    lbPct.textContent=Math.round(scale*100)+'%';
+  }
+  function reset(){ scale=1; tx=0; ty=0; apply(); }
+  function show(i){
+    if(!triggers.length) return;
+    idx=(i+triggers.length)%triggers.length;
+    var el=triggers[idx];
+    lbImg.src=el.getAttribute('data-full');
+    lbImg.alt=el.getAttribute('data-cap')||'高清图片';
+    lbTitle.textContent=el.getAttribute('data-cap')||'高清图片';
+    lbCount.textContent=(idx+1)+' / '+triggers.length;
+    reset();
+  }
+  function openLB(el){
+    lastFocus=document.activeElement;
+    show(triggers.indexOf(el));
+    lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+    document.body.classList.add('lb-open');
+    $('#lbClose').focus({preventScroll:true});
+  }
+  function closeLB(){
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden','true');
+    document.body.classList.remove('lb-open');
+    drag=null; stage.classList.remove('grabbing');
+    if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+  triggers.forEach(function(el){ el.addEventListener('click',function(){ openLB(el); }); });
+  $('#lbClose').addEventListener('click',closeLB);
+  $('#lbPrev').addEventListener('click',function(){ show(idx-1); });
+  $('#lbNext').addEventListener('click',function(){ show(idx+1); });
+  $('#lbReset').addEventListener('click',reset);
+  $('#lbIn').addEventListener('click',function(){scale=clamp(scale*1.25,MIN,MAX); if(scale<=1){tx=0;ty=0;} apply();});
+  $('#lbOut').addEventListener('click',function(){scale=clamp(scale/1.25,MIN,MAX); if(scale<=1){tx=0;ty=0;} apply();});
+
+  stage.addEventListener('wheel',function(e){
+    if(!lb.classList.contains('open')) return;
+    e.preventDefault();
+    var ns=clamp(scale*Math.exp(-e.deltaY*0.0014),MIN,MAX);
+    if(ns<=1){ tx=0; ty=0; }
+    scale=ns; apply();
+  },{passive:false});
+  stage.addEventListener('dblclick',function(){ reset(); });
+  stage.addEventListener('pointerdown',function(e){
+    if(e.button!==0) return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,tx:tx,ty:ty};
+    stage.classList.add('grabbing');
+    try{ stage.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  stage.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==drag.id) return;
+    tx=drag.tx+(e.clientX-drag.x); ty=drag.ty+(e.clientY-drag.y); apply();
+  });
+  function endDrag(e){
+    if(!drag||(e&&e.pointerId!==drag.id)) return;
+    drag=null; stage.classList.remove('grabbing');
+  }
+  stage.addEventListener('pointerup',endDrag);
+  stage.addEventListener('pointercancel',endDrag);
+  lbImg.addEventListener('load',function(){ /* retained for future natural-size fit */ });
+
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape'){ e.preventDefault(); closeLB(); }
+    else if(e.key==='ArrowLeft'){ e.preventDefault(); show(idx-1); }
+    else if(e.key==='ArrowRight'){ e.preventDefault(); show(idx+1); }
+    else if(e.key==='+'||e.key==='='){ scale=clamp(scale*1.25,MIN,MAX); apply(); }
+    else if(e.key==='-'){ scale=clamp(scale/1.25,MIN,MAX); if(scale<=1){tx=0;ty=0;} apply(); }
+    else if(e.key==='0'){ reset(); }
+  });
+
+  /* ---------- 复制本页链接 ---------- */
+  var copyBtn=$('#copyLink'), copyMsg=$('#copyMsg');
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){ return navigator.clipboard.writeText(text); }
+    return new Promise(function(resolve,reject){
+      try{
+        var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+        ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta);
+        ta.select(); var ok=document.execCommand('copy'); document.body.removeChild(ta);
+        ok?resolve():reject(new Error('copy failed'));
+      }catch(err){ reject(err); }
+    });
+  }
+  if(copyBtn){
+    copyBtn.addEventListener('click',function(){
+      var url=location.href.split('#')[0];
+      copyText(url).then(function(){
+        copyMsg.textContent='已复制本页公开链接，发给同事即可免登录打开';
+        copyMsg.classList.add('ok');
+        setTimeout(function(){copyMsg.textContent='分享给同事即可打开，无需注册或登录'; copyMsg.classList.remove('ok');},3200);
+      }).catch(function(){
+        copyMsg.textContent='请复制浏览器地址栏中的链接：'+url;
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
